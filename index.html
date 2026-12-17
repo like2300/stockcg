@@ -111,6 +111,10 @@
 		.petit { font-size: .85rem; color: var(--gris); min-height: 1.2em; }
 		.version { text-align: center; margin: 2rem 0 0; opacity: .85; }
 		.aide-install { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; max-width: 780px; margin: 2.2rem auto 0; font-size: .95rem; }
+		.aide-install a { display: block; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); border-radius: 16px; padding: 1.1rem 1.3rem; transition: background .15s; }
+		.aide-install a:hover { background: rgba(255,255,255,.16); }
+		.guide-lien { font-weight: 600; font-size: .9rem; text-align: center; }
+		.guide-lien:hover { text-decoration: underline; }
 		.aide-install div { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); border-radius: 16px; padding: 1.1rem 1.3rem; }
 		.t-ico { display: inline-flex; align-items: center; gap: .45rem; }
 		.aide-install ol { margin: .4rem 0 0; padding-left: 1.2rem; opacity: .92; }
@@ -153,6 +157,7 @@
 				<a href="#atouts">Fonctions</a>
 				<a href="#comment">Comment ça marche</a>
 				<a href="#telecharger">Télécharger</a>
+				<a href="guides/">Guides</a>
 				<a href="https://stockcg.netlify.app" target="_blank" rel="noopener">Version web</a>
 			</div>
 			<a class="btn btn-blanc" href="#telecharger"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg> Télécharger</a>
@@ -263,6 +268,7 @@
 					<p>Ordinateur de bureau ou portable, Windows 10 et 11.</p>
 					<a id="lien-windows" class="dl attente" style="background:var(--bleu)" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>Télécharger pour Windows</a>
 					<span class="petit" id="taille-windows"></span>
+					<a class="guide-lien" style="color:var(--bleu)" href="guides/windows.html">Guide d'installation pas à pas →</a>
 				</div>
 				<div class="carte-dl apparait">
 					<div class="ico" style="background:#e7f6ec"><svg width="32" height="32" viewBox="0 0 24 24" fill="var(--vert)"><path d="M17.6 9.48 19.44 6.3a.38.38 0 0 0-.66-.38l-1.86 3.22a11.5 11.5 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52M7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5m10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5"/></svg></div>
@@ -270,6 +276,7 @@
 					<p>Téléphone et tablette, Android 7 et plus récent.</p>
 					<a id="lien-android" class="dl attente" style="background:var(--vert)" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>Télécharger pour Android</a>
 					<span class="petit" id="taille-android"></span>
+					<a class="guide-lien" style="color:var(--vert)" href="guides/android.html">Guide d'installation pas à pas →</a>
 				</div>
 				<div class="carte-dl apparait">
 					<div class="ico" style="background:#fff4e0;color:var(--orange)"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></svg></div>
@@ -277,16 +284,13 @@
 					<p>Sans rien installer : dans le navigateur, sur tout appareil.</p>
 					<a class="dl" style="background:var(--orange)" href="https://stockcg.netlify.app" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>Ouvrir dans le navigateur</a>
 					<span class="petit">stockcg.netlify.app</span>
+					<a class="guide-lien" style="color:var(--orange)" href="guides/web.html">L'ajouter à l'écran d'accueil →</a>
 				</div>
 			</div>
 			<p class="version" id="version">Recherche de la dernière version…</p>
 			<div class="aide-install">
-				<div><b class="t-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /> <path d="M12 18h.01" /></svg> Installer sur Android</b>
-					<ol><li>Ouvrez le fichier <b>.apk</b> téléchargé.</li><li>Autorisez « Installer des applications inconnues » si demandé.</li><li>Touchez <b>Installer</b>.</li></ol>
-				</div>
-				<div><b class="t-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></svg> Installer sur Windows</b>
-					<ol><li>Ouvrez le fichier <b>-setup.exe</b>.</li><li>Si Windows avertit, cliquez <b>Informations complémentaires</b> puis <b>Exécuter quand même</b>.</li></ol>
-				</div>
+				<a href="guides/"><b>Besoin d'aide pour installer ?</b> Suivez nos guides pas à pas : Windows, Android, Linux et version web →</a>
+				<a href="guides/linux.html"><b>Sur Linux ?</b> Paquets .deb, .rpm et AppImage disponibles →</a>
 			</div>
 		</div>
 	</section>
