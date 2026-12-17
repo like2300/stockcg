@@ -3,126 +3,303 @@
 <head>
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
-	<title>StockCG — Télécharger l'application</title>
-	<meta name="description" content="StockCG : gestion de stock simple, en images et à la voix. Téléchargez l'application pour Windows et Android." />
+	<title>StockCG — Votre stock, simplement</title>
+	<meta name="description" content="StockCG : gestion de stock en images et à la voix, qui marche sans Internet. Téléchargez l'application pour Windows et Android." />
 	<link rel="icon" href="favicon.png" />
-	<meta name="theme-color" content="#12a150" />
+	<meta name="theme-color" content="#0f8a45" />
+	<meta property="og:title" content="StockCG — Votre stock, simplement" />
+	<meta property="og:description" content="Gestion de stock en images et à la voix. Windows et Android." />
+	<meta property="og:image" content="https://like2300.github.io/stockcg/img/pc-accueil.jpg" />
 	<style>
-		:root { --vert: #12a150; --vert-fonce: #0b6b31; --jaune: #facc15; --rouge: #d92d20; --bleu: #1d6fe0; --orange: #dc6803; --texte: #14201a; --gris: #5d6b63; --fond: #f4f6f4; }
+		:root {
+			--vert: #12a150; --vert-f: #0b6b31; --vert-tf: #0a3d22; --jaune: #facc15;
+			--rouge: #d92d20; --bleu: #1d6fe0; --orange: #dc6803;
+			--texte: #17251c; --gris: #6b7a71; --fond-doux: #f5f8f6; --bord: #e4ebe6;
+			--rayon: 18px;
+		}
 		* { box-sizing: border-box; }
-		body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif; color: var(--texte); background: var(--fond); line-height: 1.5; }
-		a { color: inherit; }
-		.haut { background: linear-gradient(135deg, var(--vert), var(--vert-fonce)); color: #fff; padding: 3.5rem 1.2rem 6rem; text-align: center; }
-		.haut img { width: 116px; height: 116px; border-radius: 28px; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
-		h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); margin: 1rem 0 .3rem; letter-spacing: -.02em; }
-		h1 b { color: var(--jaune); }
-		.haut p { font-size: 1.2rem; margin: 0 auto; max-width: 560px; opacity: .95; }
-		main { max-width: 980px; margin: -4rem auto 0; padding: 0 1.2rem 3rem; }
-		.telechargements { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
-		.carte { background: #fff; border-radius: 22px; padding: 1.6rem; box-shadow: 0 6px 24px rgba(20,32,26,.08); display: flex; flex-direction: column; gap: .8rem; }
-		.carte .icone { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; }
-		.carte h2 { margin: 0; font-size: 1.5rem; }
-		.carte p { margin: 0; color: var(--gris); }
-		.bouton { display: flex; align-items: center; justify-content: center; gap: .6rem; min-height: 60px; border-radius: 16px; font-weight: 700; font-size: 1.15rem; text-decoration: none; color: #fff; margin-top: auto; transition: transform .1s, filter .1s; }
-		.bouton:hover { filter: brightness(1.08); transform: translateY(-1px); }
-		.bouton.attente { background: #c9d2cc !important; pointer-events: none; }
-		.petit { font-size: .9rem; color: var(--gris); }
-		.version { text-align: center; margin: 1.2rem 0 2.5rem; color: var(--gris); }
-		h3 { font-size: 1.6rem; text-align: center; margin: 2rem 0 1rem; }
-		.atouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
-		.atout { background: #fff; border-radius: 18px; padding: 1.2rem; display: flex; gap: .9rem; align-items: flex-start; }
-		.atout span { font-size: 2.2rem; line-height: 1; }
-		.atout b { display: block; font-size: 1.05rem; }
-		.atout small { color: var(--gris); font-size: .95rem; }
-		.etapes { background: #fff; border-radius: 22px; padding: 1.4rem 1.6rem; }
-		.etapes ol { margin: .4rem 0 0; padding-left: 1.3rem; }
-		.etapes li { margin: .4rem 0; }
-		footer { text-align: center; color: var(--gris); padding: 2rem 1rem 3rem; font-size: .95rem; }
-		svg { flex-shrink: 0; }
+		html { scroll-behavior: smooth; }
+		body { margin: 0; font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif; color: var(--texte); line-height: 1.6; background: #fff; overflow-x: hidden; }
+		a { color: inherit; text-decoration: none; }
+		img { max-width: 100%; display: block; }
+		.conteneur { width: min(1120px, 92vw); margin: 0 auto; }
+
+		/* ---------- Navigation ---------- */
+		nav { position: absolute; inset: 0 0 auto; z-index: 10; }
+		nav .conteneur { display: flex; align-items: center; gap: 2rem; height: 84px; }
+		.marque { display: flex; align-items: center; gap: .6rem; color: #fff; font-weight: 800; font-size: 1.45rem; }
+		.marque img { width: 40px; height: 40px; border-radius: 10px; }
+		.marque b { color: var(--jaune); }
+		.liens { display: flex; gap: 1.8rem; margin: 0 auto; }
+		.liens a { color: rgba(255,255,255,.85); font-size: .95rem; font-weight: 500; }
+		.liens a:hover { color: #fff; }
+		.btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; border-radius: 999px; font-weight: 600; padding: .75rem 1.6rem; transition: transform .15s, box-shadow .15s, background .15s; cursor: pointer; border: 2px solid transparent; font-size: .98rem; }
+		.btn:hover { transform: translateY(-2px); }
+		.btn-blanc { background: #fff; color: var(--vert-f); box-shadow: 0 8px 20px rgba(0,0,0,.15); }
+		.btn-contour { border-color: rgba(255,255,255,.7); color: #fff; }
+		.btn-contour:hover { background: rgba(255,255,255,.12); }
+		.btn-vert { border-color: var(--vert); color: var(--vert-f); }
+		.btn-vert:hover { background: var(--vert); color: #fff; }
+
+		/* ---------- Héros ---------- */
+		.heros { position: relative; overflow: hidden; background: linear-gradient(135deg, #16b15a 0%, var(--vert) 35%, var(--vert-f) 100%); color: #fff; padding: 150px 0 210px; clip-path: polygon(0 0, 100% 0, 100% 72%, 0 100%); }
+		.heros::before { content: ""; position: absolute; width: 620px; height: 620px; border-radius: 50%; background: rgba(255,255,255,.07); right: -120px; top: 40px; }
+		.heros .conteneur { position: relative; display: grid; grid-template-columns: 1fr 1.15fr; gap: 3rem; align-items: center; }
+		.heros h1 { font-size: clamp(2.3rem, 4.6vw, 3.5rem); line-height: 1.12; margin: 0 0 1.2rem; letter-spacing: -.02em; }
+		.heros h1 span { color: var(--jaune); }
+		.heros p { font-size: 1.1rem; opacity: .92; max-width: 470px; margin: 0 0 2rem; }
+		.actions-heros { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+		.lien-video { display: inline-flex; align-items: center; gap: .6rem; color: #fff; font-weight: 500; }
+		.lien-video i { width: 38px; height: 38px; border-radius: 50%; border: 2px solid rgba(255,255,255,.7); display: grid; place-items: center; font-style: normal; font-size: .8rem; }
+
+		/* Ordinateur */
+		.portable { position: relative; margin-right: -14vw; }
+		.ecran-pc { background: #0d1a12; border-radius: 16px 16px 0 0; padding: 12px 12px 0; box-shadow: 0 30px 60px rgba(0,0,0,.35); }
+		.ecran-pc img { border-radius: 6px 6px 0 0; width: 100%; }
+		.socle { height: 16px; background: linear-gradient(#cfd6d2, #9ea8a2); border-radius: 0 0 18px 18px; margin: 0 -5%; }
+
+		/* ---------- Titres de section ---------- */
+		section { padding: 90px 0; }
+		.sur-titre { text-align: center; color: var(--gris); font-size: 1.35rem; margin: 0; }
+		.titre { text-align: center; font-size: clamp(1.7rem, 3vw, 2.3rem); margin: .2rem 0 .8rem; letter-spacing: -.01em; }
+		.chapeau { text-align: center; color: var(--gris); max-width: 560px; margin: 0 auto 3.5rem; }
+
+		/* ---------- Atouts ---------- */
+		.atouts { display: grid; grid-template-columns: 1fr 1fr 300px; gap: 1.5rem 2rem; align-items: center; }
+		.grille-atouts { grid-column: 1 / 3; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+		.atout { padding: 1.8rem 1.6rem; border-radius: var(--rayon); transition: box-shadow .2s, transform .2s; border-left: 4px solid transparent; }
+		.atout:hover, .atout.actif { box-shadow: 0 18px 40px rgba(16,40,25,.09); border-left-color: var(--vert); transform: translateY(-3px); }
+		.atout .ico { width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center; font-size: 1.7rem; margin-bottom: 1rem; }
+		.atout h3 { margin: 0 0 .4rem; font-size: 1.12rem; }
+		.atout p { margin: 0; color: var(--gris); font-size: .95rem; }
+
+		/* Téléphone */
+		.tel { width: 280px; margin: 0 auto; background: linear-gradient(145deg, #1f2d25, #0b140f); border-radius: 44px; padding: 34px 12px 26px; box-shadow: 0 30px 60px rgba(16,40,25,.28), inset 0 0 0 2px #34463b; position: relative; }
+		/* haut-parleur et caméra dans le cadre, au-dessus de l'écran : rien n'est caché */
+		.tel::before { content: ""; position: absolute; top: 14px; left: 50%; transform: translateX(-50%); width: 64px; height: 6px; background: #34463b; border-radius: 6px; }
+		.tel::after { content: ""; position: absolute; top: 12px; left: calc(50% + 46px); width: 10px; height: 10px; background: #34463b; border-radius: 50%; }
+		.tel .ecran { border-radius: 22px; overflow: hidden; background: #f4f6f4; }
+		.tel img { width: 100%; height: auto; }
+		.tel .bouton-accueil { position: absolute; bottom: 9px; left: 50%; transform: translateX(-50%); width: 90px; height: 5px; border-radius: 5px; background: #46594e; }
+
+		/* ---------- Sections alternées ---------- */
+		.alterne { position: relative; overflow: hidden; }
+		.alterne .conteneur { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+		.alterne .fond { position: absolute; top: 0; bottom: 0; width: 34%; background: var(--fond-doux); z-index: -1; }
+		.alterne.gauche .fond { left: 0; border-radius: 0 40px 40px 0; }
+		.alterne.droite .fond { right: 0; border-radius: 40px 0 0 40px; }
+		.alterne h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); line-height: 1.2; margin: 0 0 1rem; letter-spacing: -.01em; }
+		.alterne p { color: var(--gris); margin: 0 0 1.4rem; }
+		.puces { list-style: none; padding: 0; margin: 0 0 2rem; }
+		.puces li { display: flex; gap: .8rem; margin: .7rem 0; color: #3a4a40; }
+		.puces li::before { content: "›"; color: var(--vert); font-weight: 800; font-size: 1.3rem; line-height: 1.1; }
+		.couleurs { display: flex; gap: .5rem; flex-wrap: wrap; margin: 0 0 1.6rem; }
+		.couleurs span { padding: .35rem .9rem; border-radius: 999px; color: #fff; font-weight: 600; font-size: .88rem; }
+
+		/* ---------- Téléchargement ---------- */
+		.telecharger { background: linear-gradient(135deg, var(--vert-f), var(--vert-tf)); color: #fff; clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 100%); padding: 150px 0 100px; margin-top: 40px; }
+		.telecharger .titre, .telecharger .chapeau { color: #fff; }
+		.telecharger .chapeau { opacity: .85; }
+		.cartes-dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.4rem; max-width: 780px; margin: 0 auto; }
+		.carte-dl { background: #fff; color: var(--texte); border-radius: 22px; padding: 1.8rem; display: flex; flex-direction: column; gap: .7rem; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+		.carte-dl .ico { width: 58px; height: 58px; border-radius: 16px; display: grid; place-items: center; }
+		.carte-dl h3 { margin: 0; font-size: 1.4rem; }
+		.carte-dl p { margin: 0; color: var(--gris); font-size: .95rem; }
+		.dl { display: flex; align-items: center; justify-content: center; gap: .6rem; min-height: 56px; border-radius: 14px; color: #fff; font-weight: 700; font-size: 1.05rem; margin-top: .6rem; transition: filter .15s, transform .15s; }
+		.dl:hover { filter: brightness(1.08); transform: translateY(-2px); }
+		.dl.attente { background: #c9d2cc !important; pointer-events: none; }
+		.petit { font-size: .85rem; color: var(--gris); min-height: 1.2em; }
+		.version { text-align: center; margin: 2rem 0 0; opacity: .85; }
+		.aide-install { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; max-width: 780px; margin: 2.2rem auto 0; font-size: .95rem; }
+		.aide-install div { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); border-radius: 16px; padding: 1.1rem 1.3rem; }
+		.aide-install ol { margin: .4rem 0 0; padding-left: 1.2rem; opacity: .92; }
+
+		footer { background: var(--vert-tf); color: rgba(255,255,255,.75); padding: 2.2rem 0; font-size: .92rem; }
+		footer .conteneur { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+		footer .marque { font-size: 1.15rem; }
+		footer .marque img { width: 32px; height: 32px; }
+
+		/* Apparition au défilement */
+		.apparait { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+		.apparait.vu { opacity: 1; transform: none; }
+
+		/* ---------- Responsive ---------- */
+		@media (max-width: 900px) {
+			.liens { display: none; }
+			nav .btn { margin-left: auto; }
+			.heros { padding: 120px 0 170px; clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%); }
+			.heros .conteneur, .alterne .conteneur { grid-template-columns: 1fr; gap: 2.5rem; }
+			.portable { margin-right: 0; }
+			.atouts { grid-template-columns: 1fr; }
+			.grille-atouts { grid-column: auto; }
+			.alterne .fond { display: none; }
+			.alterne.droite .tel { order: -1; }
+			.aide-install { grid-template-columns: 1fr; }
+			section { padding: 60px 0; }
+		}
+		@media (max-width: 560px) {
+			.grille-atouts { grid-template-columns: 1fr; }
+			.tel { width: 250px; }
+		}
 	</style>
 </head>
 <body>
-	<header class="haut">
-		<img src="logo.svg" alt="Logo StockCG" />
-		<h1>Stock<b>CG</b></h1>
-		<p>Votre stock, simplement. En images et à la voix, pour tout le monde.</p>
+	<nav>
+		<div class="conteneur">
+			<a class="marque" href="#"><img src="logo.svg" alt="" /><span>Stock<b>CG</b></span></a>
+			<div class="liens">
+				<a href="#">Accueil</a>
+				<a href="#atouts">Fonctions</a>
+				<a href="#comment">Comment ça marche</a>
+				<a href="#telecharger">Télécharger</a>
+			</div>
+			<a class="btn btn-blanc" href="#telecharger">Télécharger</a>
+		</div>
+	</nav>
+
+	<header class="heros">
+		<div class="conteneur">
+			<div class="apparait">
+				<h1>Tout votre stock, <span>enfin simple.</span></h1>
+				<p>Entrées, ventes, magasins : tout se fait avec des images, des couleurs et la voix. Même sans Internet, même sans bien savoir lire.</p>
+				<div class="actions-heros">
+					<a class="btn btn-contour" href="#telecharger">Commencer gratuitement</a>
+					<a class="lien-video" href="#comment"><i>▶</i> Voir comment ça marche</a>
+				</div>
+			</div>
+			<div class="portable apparait">
+				<div class="ecran-pc"><img src="img/pc-accueil.jpg" alt="Écran d'accueil de StockCG sur ordinateur" /></div>
+				<div class="socle"></div>
+			</div>
+		</div>
 	</header>
 
-	<main>
-		<section class="telechargements">
-			<div class="carte">
-				<div class="icone" style="background:#e8f1fd">
-					<svg width="36" height="36" viewBox="0 0 24 24" fill="var(--bleu)"><path d="M3 5.5 10 4.5v7H3zm0 13 7 1v-7H3zM11 4.4 21 3v8.5H11zm0 15.2L21 21v-8.5H11z"/></svg>
-				</div>
-				<h2>Windows</h2>
-				<p>Pour ordinateur de bureau ou portable (Windows 10 et 11).</p>
-				<a id="lien-windows" class="bouton attente" style="background:var(--bleu)" href="#">
-					<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
-					Télécharger pour Windows
-				</a>
-				<span class="petit" id="taille-windows">&nbsp;</span>
-			</div>
-			<div class="carte">
-				<div class="icone" style="background:#e7f6ec">
-					<svg width="36" height="36" viewBox="0 0 24 24" fill="var(--vert)"><path d="M17.6 9.48 19.44 6.3a.38.38 0 0 0-.66-.38l-1.86 3.22a11.5 11.5 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52M7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5m10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5"/></svg>
-				</div>
-				<h2>Android</h2>
-				<p>Pour téléphone et tablette (Android 7 et plus récent).</p>
-				<a id="lien-android" class="bouton attente" style="background:var(--vert)" href="#">
-					<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
-					Télécharger pour Android
-				</a>
-				<span class="petit" id="taille-android">&nbsp;</span>
-			</div>
-		</section>
-		<p class="version" id="version">Recherche de la dernière version…</p>
+	<section id="atouts">
+		<div class="conteneur">
+			<p class="sur-titre">L'application StockCG</p>
+			<h2 class="titre">Pensée pour les commerçants d'ici.</h2>
+			<p class="chapeau">Boutique, dépôt ou grossiste : suivez chaque sac, chaque carton et chaque bouteille, sur votre téléphone comme sur l'ordinateur.</p>
 
-		<section class="etapes">
-			<b>📱 Installer sur Android</b>
-			<ol>
-				<li>Touchez <b>Télécharger pour Android</b>.</li>
-				<li>Ouvrez le fichier <b>.apk</b> téléchargé.</li>
-				<li>Si le téléphone le demande, autorisez « Installer des applications inconnues ».</li>
-				<li>Touchez <b>Installer</b>, puis ouvrez <b>StockCG</b>.</li>
-			</ol>
-			<br />
-			<b>💻 Installer sur Windows</b>
-			<ol>
-				<li>Cliquez sur <b>Télécharger pour Windows</b> puis ouvrez le fichier.</li>
-				<li>Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur <b>Informations complémentaires</b> puis <b>Exécuter quand même</b>.</li>
-			</ol>
-		</section>
+			<div class="atouts">
+				<div class="grille-atouts">
+					<div class="atout actif apparait">
+						<div class="ico" style="background:#e7f6ec">🎨</div>
+						<h3>Une couleur par action</h3>
+						<p>Vert pour faire entrer, rouge pour vendre, bleu pour transférer, orange pour corriger.</p>
+					</div>
+					<div class="atout apparait">
+						<div class="ico" style="background:#efeafd">🔊</div>
+						<h3>Lecture à voix haute</h3>
+						<p>L'application lit les écrans et confirme chaque vente. Pas besoin de bien lire.</p>
+					</div>
+					<div class="atout apparait">
+						<div class="ico" style="background:#e8f1fd">📷</div>
+						<h3>Photo des produits</h3>
+						<p>Prenez une photo : le produit est reconnu et reçoit son image tout seul.</p>
+					</div>
+					<div class="atout apparait">
+						<div class="ico" style="background:#fff4e0">📶</div>
+						<h3>Marche sans Internet</h3>
+						<p>Travaillez hors ligne. Tout se synchronise dès que le réseau revient.</p>
+					</div>
+				</div>
+				<div class="tel apparait"><div class="ecran"><img src="img/tel-accueil.jpg" alt="Accueil de StockCG sur téléphone" /></div><span class="bouton-accueil"></span></div>
+			</div>
+		</div>
+	</section>
 
-		<h3>Pourquoi StockCG ?</h3>
-		<section class="atouts">
-			<div class="atout"><span>🎨</span><div><b>Une couleur par action</b><small>Vert pour entrer, rouge pour sortir, bleu pour transférer.</small></div></div>
-			<div class="atout"><span>🔊</span><div><b>Lecture à voix haute</b><small>L'application parle : pas besoin de bien lire.</small></div></div>
-			<div class="atout"><span>📷</span><div><b>Photo des produits</b><small>Prenez une photo, l'icône du produit est trouvée toute seule.</small></div></div>
-			<div class="atout"><span>📶</span><div><b>Marche sans Internet</b><small>Tout se synchronise dès que la connexion revient.</small></div></div>
-			<div class="atout"><span>🏪</span><div><b>Plusieurs magasins</b><small>Suivez le stock de chaque dépôt et faites des transferts.</small></div></div>
-			<div class="atout"><span>👥</span><div><b>Toute l'équipe</b><small>Chaque personne a son rôle : gérant, magasinier, lecteur.</small></div></div>
-		</section>
-	</main>
+	<section class="alterne gauche" id="comment">
+		<div class="fond"></div>
+		<div class="conteneur">
+			<div class="tel apparait"><div class="ecran"><img src="img/tel-quantite.jpg" alt="Enregistrer une vente : quantité avant et après" /></div><span class="bouton-accueil"></span></div>
+			<div class="apparait">
+				<h2>Une vente en trois touches</h2>
+				<p>Touchez « Sortie », touchez l'image du produit, réglez la quantité avec les gros boutons. L'écran montre le stock avant et après : impossible de se tromper.</p>
+				<div class="couleurs">
+					<span style="background:var(--vert)">Entrée</span>
+					<span style="background:var(--rouge)">Sortie</span>
+					<span style="background:var(--bleu)">Transfert</span>
+					<span style="background:var(--orange)">Correction</span>
+				</div>
+				<ul class="puces">
+					<li>Gros boutons − et +, raccourcis +5, +10, +50, +100</li>
+					<li>Le magasin qui a le plus de stock est choisi pour vous</li>
+					<li>Une coche, une vibration et la voix confirment la vente</li>
+				</ul>
+				<a class="btn btn-vert" href="#telecharger">Essayer maintenant</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="alterne droite">
+		<div class="fond"></div>
+		<div class="conteneur">
+			<div class="apparait">
+				<h2>Ne soyez plus jamais en rupture</h2>
+				<p>D'un coup d'œil, chaque produit montre son état : vert c'est bon, orange il faut racheter, rouge c'est vide. La liste « À racheter » vous attend sur l'accueil.</p>
+				<ul class="puces">
+					<li>Alerte quand il reste peu de stock, au seuil que vous choisissez</li>
+					<li>Plusieurs magasins et dépôts, avec transferts entre eux</li>
+					<li>Toute l'équipe connectée, chacun avec son rôle</li>
+					<li>Export Excel de l'historique en un clic</li>
+				</ul>
+				<a class="btn btn-vert" href="#telecharger">Télécharger l'application</a>
+			</div>
+			<div class="tel apparait"><div class="ecran"><img src="img/tel-produit.jpg" alt="Choix du produit : image et état du stock de chaque produit" /></div><span class="bouton-accueil"></span></div>
+		</div>
+	</section>
+
+	<section class="telecharger" id="telecharger">
+		<div class="conteneur">
+			<h2 class="titre">Téléchargez StockCG</h2>
+			<p class="chapeau">Gratuit. Installez-le sur l'ordinateur de la boutique et sur le téléphone de chaque vendeur : les données sont les mêmes partout.</p>
+			<div class="cartes-dl">
+				<div class="carte-dl apparait">
+					<div class="ico" style="background:#e8f1fd"><svg width="32" height="32" viewBox="0 0 24 24" fill="var(--bleu)"><path d="M3 5.5 10 4.5v7H3zm0 13 7 1v-7H3zM11 4.4 21 3v8.5H11zm0 15.2L21 21v-8.5H11z"/></svg></div>
+					<h3>Windows</h3>
+					<p>Ordinateur de bureau ou portable, Windows 10 et 11.</p>
+					<a id="lien-windows" class="dl attente" style="background:var(--bleu)" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>Télécharger pour Windows</a>
+					<span class="petit" id="taille-windows"></span>
+				</div>
+				<div class="carte-dl apparait">
+					<div class="ico" style="background:#e7f6ec"><svg width="32" height="32" viewBox="0 0 24 24" fill="var(--vert)"><path d="M17.6 9.48 19.44 6.3a.38.38 0 0 0-.66-.38l-1.86 3.22a11.5 11.5 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52M7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5m10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5"/></svg></div>
+					<h3>Android</h3>
+					<p>Téléphone et tablette, Android 7 et plus récent.</p>
+					<a id="lien-android" class="dl attente" style="background:var(--vert)" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>Télécharger pour Android</a>
+					<span class="petit" id="taille-android"></span>
+				</div>
+			</div>
+			<p class="version" id="version">Recherche de la dernière version…</p>
+			<div class="aide-install">
+				<div><b>📱 Installer sur Android</b>
+					<ol><li>Ouvrez le fichier <b>.apk</b> téléchargé.</li><li>Autorisez « Installer des applications inconnues » si demandé.</li><li>Touchez <b>Installer</b>.</li></ol>
+				</div>
+				<div><b>💻 Installer sur Windows</b>
+					<ol><li>Ouvrez le fichier <b>-setup.exe</b>.</li><li>Si Windows avertit, cliquez <b>Informations complémentaires</b> puis <b>Exécuter quand même</b>.</li></ol>
+				</div>
+			</div>
+		</div>
+	</section>
 
 	<footer>
-		<img src="logo.svg" alt="" width="36" height="36" style="vertical-align:middle;border-radius:9px" />
-		StockCG — <a href="" id="lien-versions">Toutes les versions</a>
+		<div class="conteneur">
+			<a class="marque" href="#"><img src="logo.svg" alt="" /><span>Stock<b>CG</b></span></a>
+			<span>Votre stock, simplement.</span>
+			<a href="https://github.com/like2300/stockcg/releases">Toutes les versions</a>
+		</div>
 	</footer>
 
 	<script>
-		// Les liens pointent directement vers les fichiers de la dernière version publiée.
-		const depot = 'like2300/stockcg'; // dépôt public qui contient les versions
+		// Liens directs vers les fichiers de la dernière version publiée
+		const depot = 'like2300/stockcg';
 		const pageVersions = `https://github.com/${depot}/releases/latest`;
-		document.getElementById('lien-versions').href = `https://github.com/${depot}/releases`;
 		const mo = (o) => `${(o / 1048576).toFixed(0)} Mo`;
-
 		function activer(id, fichier) {
 			const a = document.getElementById(`lien-${id}`);
 			a.classList.remove('attente');
 			a.href = fichier ? fichier.browser_download_url : pageVersions;
 			if (fichier) document.getElementById(`taille-${id}`).textContent = `${fichier.name} · ${mo(fichier.size)}`;
 		}
-
 		fetch(`https://api.github.com/repos/${depot}/releases/latest`)
 			.then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
 			.then((rel) => {
@@ -133,10 +310,13 @@
 				document.getElementById('version').textContent = `Version ${rel.tag_name.replace(/^v/, '')} · publiée le ${date}`;
 			})
 			.catch(() => {
-				activer('windows');
-				activer('android');
-				document.getElementById('version').textContent = 'La première version arrive bientôt.';
+				activer('windows'); activer('android');
+				document.getElementById('version').textContent = 'La première version arrive très bientôt.';
 			});
+
+		// Apparition douce des blocs au défilement
+		const obs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('vu'); obs.unobserve(e.target); } }), { threshold: 0.12 });
+		document.querySelectorAll('.apparait').forEach((el) => obs.observe(el));
 	</script>
 </body>
 </html>
