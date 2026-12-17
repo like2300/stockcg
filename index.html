@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>StockCG — Télécharger l'application</title>
+	<meta name="description" content="StockCG : gestion de stock simple, en images et à la voix. Téléchargez l'application pour Windows et Android." />
+	<link rel="icon" href="favicon.png" />
+	<meta name="theme-color" content="#12a150" />
+	<style>
+		:root { --vert: #12a150; --vert-fonce: #0b6b31; --jaune: #facc15; --rouge: #d92d20; --bleu: #1d6fe0; --orange: #dc6803; --texte: #14201a; --gris: #5d6b63; --fond: #f4f6f4; }
+		* { box-sizing: border-box; }
+		body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif; color: var(--texte); background: var(--fond); line-height: 1.5; }
+		a { color: inherit; }
+		.haut { background: linear-gradient(135deg, var(--vert), var(--vert-fonce)); color: #fff; padding: 3.5rem 1.2rem 6rem; text-align: center; }
+		.haut img { width: 116px; height: 116px; border-radius: 28px; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+		h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); margin: 1rem 0 .3rem; letter-spacing: -.02em; }
+		h1 b { color: var(--jaune); }
+		.haut p { font-size: 1.2rem; margin: 0 auto; max-width: 560px; opacity: .95; }
+		main { max-width: 980px; margin: -4rem auto 0; padding: 0 1.2rem 3rem; }
+		.telechargements { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+		.carte { background: #fff; border-radius: 22px; padding: 1.6rem; box-shadow: 0 6px 24px rgba(20,32,26,.08); display: flex; flex-direction: column; gap: .8rem; }
+		.carte .icone { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; }
+		.carte h2 { margin: 0; font-size: 1.5rem; }
+		.carte p { margin: 0; color: var(--gris); }
+		.bouton { display: flex; align-items: center; justify-content: center; gap: .6rem; min-height: 60px; border-radius: 16px; font-weight: 700; font-size: 1.15rem; text-decoration: none; color: #fff; margin-top: auto; transition: transform .1s, filter .1s; }
+		.bouton:hover { filter: brightness(1.08); transform: translateY(-1px); }
+		.bouton.attente { background: #c9d2cc !important; pointer-events: none; }
+		.petit { font-size: .9rem; color: var(--gris); }
+		.version { text-align: center; margin: 1.2rem 0 2.5rem; color: var(--gris); }
+		h3 { font-size: 1.6rem; text-align: center; margin: 2rem 0 1rem; }
+		.atouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+		.atout { background: #fff; border-radius: 18px; padding: 1.2rem; display: flex; gap: .9rem; align-items: flex-start; }
+		.atout span { font-size: 2.2rem; line-height: 1; }
+		.atout b { display: block; font-size: 1.05rem; }
+		.atout small { color: var(--gris); font-size: .95rem; }
+		.etapes { background: #fff; border-radius: 22px; padding: 1.4rem 1.6rem; }
+		.etapes ol { margin: .4rem 0 0; padding-left: 1.3rem; }
+		.etapes li { margin: .4rem 0; }
+		footer { text-align: center; color: var(--gris); padding: 2rem 1rem 3rem; font-size: .95rem; }
+		svg { flex-shrink: 0; }
+	</style>
+</head>
+<body>
+	<header class="haut">
+		<img src="logo.svg" alt="Logo StockCG" />
+		<h1>Stock<b>CG</b></h1>
+		<p>Votre stock, simplement. En images et à la voix, pour tout le monde.</p>
+	</header>
+
+	<main>
+		<section class="telechargements">
+			<div class="carte">
+				<div class="icone" style="background:#e8f1fd">
+					<svg width="36" height="36" viewBox="0 0 24 24" fill="var(--bleu)"><path d="M3 5.5 10 4.5v7H3zm0 13 7 1v-7H3zM11 4.4 21 3v8.5H11zm0 15.2L21 21v-8.5H11z"/></svg>
+				</div>
+				<h2>Windows</h2>
+				<p>Pour ordinateur de bureau ou portable (Windows 10 et 11).</p>
+				<a id="lien-windows" class="bouton attente" style="background:var(--bleu)" href="#">
+					<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+					Télécharger pour Windows
+				</a>
+				<span class="petit" id="taille-windows">&nbsp;</span>
+			</div>
+			<div class="carte">
+				<div class="icone" style="background:#e7f6ec">
+					<svg width="36" height="36" viewBox="0 0 24 24" fill="var(--vert)"><path d="M17.6 9.48 19.44 6.3a.38.38 0 0 0-.66-.38l-1.86 3.22a11.5 11.5 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52M7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5m10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5"/></svg>
+				</div>
+				<h2>Android</h2>
+				<p>Pour téléphone et tablette (Android 7 et plus récent).</p>
+				<a id="lien-android" class="bouton attente" style="background:var(--vert)" href="#">
+					<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+					Télécharger pour Android
+				</a>
+				<span class="petit" id="taille-android">&nbsp;</span>
+			</div>
+		</section>
+		<p class="version" id="version">Recherche de la dernière version…</p>
+
+		<section class="etapes">
+			<b>📱 Installer sur Android</b>
+			<ol>
+				<li>Touchez <b>Télécharger pour Android</b>.</li>
+				<li>Ouvrez le fichier <b>.apk</b> téléchargé.</li>
+				<li>Si le téléphone le demande, autorisez « Installer des applications inconnues ».</li>
+				<li>Touchez <b>Installer</b>, puis ouvrez <b>StockCG</b>.</li>
+			</ol>
+			<br />
+			<b>💻 Installer sur Windows</b>
+			<ol>
+				<li>Cliquez sur <b>Télécharger pour Windows</b> puis ouvrez le fichier.</li>
+				<li>Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur <b>Informations complémentaires</b> puis <b>Exécuter quand même</b>.</li>
+			</ol>
+		</section>
+
+		<h3>Pourquoi StockCG ?</h3>
+		<section class="atouts">
+			<div class="atout"><span>🎨</span><div><b>Une couleur par action</b><small>Vert pour entrer, rouge pour sortir, bleu pour transférer.</small></div></div>
+			<div class="atout"><span>🔊</span><div><b>Lecture à voix haute</b><small>L'application parle : pas besoin de bien lire.</small></div></div>
+			<div class="atout"><span>📷</span><div><b>Photo des produits</b><small>Prenez une photo, l'icône du produit est trouvée toute seule.</small></div></div>
+			<div class="atout"><span>📶</span><div><b>Marche sans Internet</b><small>Tout se synchronise dès que la connexion revient.</small></div></div>
+			<div class="atout"><span>🏪</span><div><b>Plusieurs magasins</b><small>Suivez le stock de chaque dépôt et faites des transferts.</small></div></div>
+			<div class="atout"><span>👥</span><div><b>Toute l'équipe</b><small>Chaque personne a son rôle : gérant, magasinier, lecteur.</small></div></div>
+		</section>
+	</main>
+
+	<footer>
+		<img src="logo.svg" alt="" width="36" height="36" style="vertical-align:middle;border-radius:9px" />
+		StockCG — <a href="" id="lien-versions">Toutes les versions</a>
+	</footer>
+
+	<script>
+		// Les liens pointent directement vers les fichiers de la dernière version publiée.
+		const depot = 'like2300/stockcg'; // dépôt public qui contient les versions
+		const pageVersions = `https://github.com/${depot}/releases/latest`;
+		document.getElementById('lien-versions').href = `https://github.com/${depot}/releases`;
+		const mo = (o) => `${(o / 1048576).toFixed(0)} Mo`;
+
+		function activer(id, fichier) {
+			const a = document.getElementById(`lien-${id}`);
+			a.classList.remove('attente');
+			a.href = fichier ? fichier.browser_download_url : pageVersions;
+			if (fichier) document.getElementById(`taille-${id}`).textContent = `${fichier.name} · ${mo(fichier.size)}`;
+		}
+
+		fetch(`https://api.github.com/repos/${depot}/releases/latest`)
+			.then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+			.then((rel) => {
+				const f = rel.assets || [];
+				activer('windows', f.find((x) => /setup\.exe$/i.test(x.name)) || f.find((x) => /\.exe$/i.test(x.name)) || f.find((x) => /\.msi$/i.test(x.name)));
+				activer('android', f.find((x) => /\.apk$/i.test(x.name)));
+				const date = new Date(rel.published_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+				document.getElementById('version').textContent = `Version ${rel.tag_name.replace(/^v/, '')} · publiée le ${date}`;
+			})
+			.catch(() => {
+				activer('windows');
+				activer('android');
+				document.getElementById('version').textContent = 'La première version arrive bientôt.';
+			});
+	</script>
+</body>
+</html>

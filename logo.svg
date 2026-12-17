@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="fond" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16a34a"/>
+      <stop offset="1" stop-color="#0b6b31"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="224" fill="url(#fond)"/>
+  <!-- carton (stock) en perspective -->
+  <path d="M512 210 L800 360 L512 510 L224 360 Z" fill="#fde047"/>
+  <path d="M224 360 L512 510 L512 830 L224 680 Z" fill="#facc15"/>
+  <path d="M800 360 L512 510 L512 830 L800 680 Z" fill="#eab308"/>
+  <!-- bande adhésive -->
+  <path d="M368 285 L656 435 L656 540 L600 512 L600 465 L368 345 Z" fill="#ffffff" opacity="0.55"/>
+  <!-- coche : stock en ordre -->
+  <circle cx="742" cy="742" r="170" fill="#ffffff"/>
+  <circle cx="742" cy="742" r="138" fill="#12a150"/>
+  <path d="M672 744 L722 794 L818 694" fill="none" stroke="#ffffff" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
